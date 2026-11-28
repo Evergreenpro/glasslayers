@@ -80,7 +80,7 @@ jobs:
       - name: Prepare release asset
         if: inputs.attach_to_release && steps.sign.outputs.signed == 'true'
         run: |
-          cp "app/build/outputs/apk/release/GlassLayers ${{ steps.version.outputs.name }}.apk" "GlassLayers.${{ steps.version.outputs.name }}.apk"
+          cp "app/build/outputs/apk/release/GlassLayers.${{ steps.version.outputs.name }}.apk" .
 
       - name: Attach APK to draft release
         if: inputs.attach_to_release && steps.sign.outputs.signed == 'true'

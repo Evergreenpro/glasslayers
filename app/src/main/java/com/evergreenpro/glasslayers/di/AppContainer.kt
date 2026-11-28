@@ -5,6 +5,9 @@ import com.evergreenpro.glasslayers.data.repository.AppStateRepositoryImpl
 import com.evergreenpro.glasslayers.data.repository.LicenseRepositoryImpl
 import com.evergreenpro.glasslayers.data.repository.SettingsRepositoryImpl
 import com.evergreenpro.glasslayers.data.repository.StatusRepositoryImpl
+import com.evergreenpro.glasslayers.data.repository.UpdateRepositoryImpl
+import com.evergreenpro.glasslayers.BuildConfig
+import com.evergreenpro.glasslayers.data.source.GithubReleaseSource
 import com.evergreenpro.glasslayers.data.source.HookReportSource
 import com.evergreenpro.glasslayers.data.source.LocalPrefsSource
 import com.evergreenpro.glasslayers.data.source.ReportFileSource
@@ -13,6 +16,8 @@ import com.evergreenpro.glasslayers.domain.repository.AppStateRepository
 import com.evergreenpro.glasslayers.domain.repository.LicenseRepository
 import com.evergreenpro.glasslayers.domain.repository.SettingsRepository
 import com.evergreenpro.glasslayers.domain.repository.StatusRepository
+import com.evergreenpro.glasslayers.domain.repository.UpdateRepository
+import com.evergreenpro.glasslayers.domain.usecase.CheckForUpdateUseCase
 import com.evergreenpro.glasslayers.domain.usecase.CheckRootUseCase
 import com.evergreenpro.glasslayers.domain.usecase.CompleteOnboardingUseCase
 import com.evergreenpro.glasslayers.domain.usecase.GetDefaultSettingsUseCase
@@ -44,6 +49,7 @@ class AppContainer(context: Context) {
         StatusRepositoryImpl(XposedServiceSource, HookReportSource(app), ReportFileSource(app))
     private val licenseRepository: LicenseRepository = LicenseRepositoryImpl(app)
     private val appStateRepository: AppStateRepository = AppStateRepositoryImpl(LocalPrefsSource(app))
+    private val updateRepository: UpdateRepository = UpdateRepositoryImpl(GithubReleaseSource())
 
     val observeSettings = ObserveSettingsUseCase(settingsRepository)
     val getDefaultSettings = GetDefaultSettingsUseCase(settingsRepository)
@@ -66,4 +72,5 @@ class AppContainer(context: Context) {
     val isOnboardingDone = IsOnboardingDoneUseCase(appStateRepository)
     val completeOnboarding = CompleteOnboardingUseCase(appStateRepository)
     val checkRoot = CheckRootUseCase(appStateRepository)
+    val checkForUpdate = CheckForUpdateUseCase(updateRepository, BuildConfig.VERSION_NAME)
 }

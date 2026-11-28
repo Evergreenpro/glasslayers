@@ -84,7 +84,7 @@ androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->
             if (output is VariantOutputImpl) {
-                output.outputFileName = "GlassLayers ${android.defaultConfig.versionName}.apk"
+                output.outputFileName = "GlassLayers.${android.defaultConfig.versionName}.apk"
             }
         }
     }

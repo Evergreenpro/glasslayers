@@ -13,6 +13,9 @@
 
 
     <string name="restart_title">Update ready</string>
+    <string name="update_title">Update available</string>
+    <string name="update_summary">Version %1$s is out. Tap here to install.</string>
+    <string name="action_install">Install</string>
     <string name="restart_summary">Restart SystemUI and hooked apps to apply it</string>
     <string name="restart_running">Restarting</string>
     <string name="restart_failed">Root access needed, restart manually</string>

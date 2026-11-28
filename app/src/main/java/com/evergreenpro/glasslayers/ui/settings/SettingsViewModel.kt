@@ -10,6 +10,8 @@ import com.evergreenpro.glasslayers.domain.model.PerformanceMode
 import com.evergreenpro.glasslayers.domain.model.StyleParam
 import com.evergreenpro.glasslayers.domain.model.BatterySaverBackground
 import com.evergreenpro.glasslayers.domain.model.ThermalAction
+import com.evergreenpro.glasslayers.domain.model.UpdateInfo
+import com.evergreenpro.glasslayers.domain.usecase.CheckForUpdateUseCase
 import com.evergreenpro.glasslayers.domain.usecase.GetDefaultSettingsUseCase
 import com.evergreenpro.glasslayers.domain.usecase.ObserveModuleStatusUseCase
 import com.evergreenpro.glasslayers.domain.usecase.ObserveSettingsUseCase
@@ -42,22 +44,26 @@ class SettingsViewModel(
     private val setBatterySaverAction: SetBatterySaverActionUseCase,
     private val setThermalAction: SetThermalActionUseCase,
     private val setBatterySaverBackground: SetBatterySaverBackgroundUseCase,
-    private val restartSystemUi: RestartSystemUiUseCase
+    private val restartSystemUi: RestartSystemUiUseCase,
+    private val checkForUpdate: CheckForUpdateUseCase
 ) : ViewModel() {
 
     private val defaults = getDefaultSettings()
     private val restart = MutableStateFlow(RestartState.IDLE)
+    private val update = MutableStateFlow<UpdateInfo?>(null)
 
     val uiState: StateFlow<SettingsUiState> = combine(
         observeSettings(),
         observeModuleStatus(),
-        restart
-    ) { settings, status, restartState ->
+        restart,
+        update
+    ) { settings, status, restartState, updateInfo ->
         SettingsUiState(
             settings = settings,
             defaults = defaults,
             status = status,
             restart = restartState,
+            update = updateInfo,
             loaded = true
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), SettingsUiState(defaults = defaults))
@@ -65,6 +71,8 @@ class SettingsViewModel(
     private var safeHandled = false
 
     init {
+        // Every time the app starts: ask GitHub for the newest published release.
+        viewModelScope.launch { update.value = checkForUpdate() }
         viewModelScope.launch {
             uiState.collect { state ->
                 if (!state.loaded) return@collect

@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -33,6 +34,7 @@ fun SettingsScreen(
     val enabled = state.settings.isOn(GlassToggle.ENABLED)
     val issue = state.status.issueColor()
     var menuOpen by remember { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
     val dim by animateFloatAsState(if (enabled) 1f else DIMMED_ALPHA, tween(DIM_MS), label = "masterDim")
     val dimmed = Modifier
         .fillMaxWidth()
@@ -55,6 +57,9 @@ fun SettingsScreen(
             MenuButton(issue, onClick = { menuOpen = true })
         }
     ) {
+        state.update?.let { info ->
+            item(key = "update") { UpdateBanner(info, { uriHandler.openUri(info.url) }, Modifier.animateItem()) }
+        }
         if (state.status.restartNeeded || state.status.safeMode) {
             item(key = "restart") { RestartBanner(state.restart, state.status.safeMode, viewModel::onRestart, Modifier.animateItem()) }
         }
