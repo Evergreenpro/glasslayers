@@ -234,13 +234,12 @@ object GlassConfig {
     val lockscreenNowPlayingActive: Boolean
         get() = isActive && lockscreenNowPlaying && !DozeTracker.isDozing
 
-    // The clock fades its glass out with the doze amount itself, so it is not gated on doze here.
-    val lockscreenClockActive: Boolean
-        get() = isActive && lockscreenClock
-
     val modesActive: Boolean
         get() = isActive && modes
 
+
+    val lockscreenClockActive: Boolean
+        get() = isActive && lockscreenClock && !DozeTracker.isDozing
 
     val fingerprintActive: Boolean
         get() = isActive && fingerprint

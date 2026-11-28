@@ -57,6 +57,7 @@ object SystemUiModule {
         UnlockRipple::refresh,
         NotificationGlass::refresh,
         LockscreenShortcutGlass::refresh,
+        LockscreenClockGlass::refresh,
         FingerprintGlass::refresh,
         ModesGlass::refresh,
         BouncerGlass::refresh,
