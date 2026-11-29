@@ -21,6 +21,7 @@ object GlassPrefMapper {
         GlassToggle.LOCKSCREEN_SHORTCUTS -> PrefKeys.LOCKSCREEN_SHORTCUTS
         GlassToggle.LOCKSCREEN_NOW_PLAYING -> PrefKeys.LOCKSCREEN_NOW_PLAYING
         GlassToggle.LOCKSCREEN_CLOCK -> PrefKeys.LOCKSCREEN_CLOCK
+        GlassToggle.LOCKSCREEN_CLOCK_COLOR -> PrefKeys.LOCKSCREEN_CLOCK_COLOR
         GlassToggle.MODES -> PrefKeys.MODES
         GlassToggle.FINGERPRINT -> PrefKeys.FINGERPRINT
         GlassToggle.BOUNCER -> PrefKeys.BOUNCER
@@ -47,6 +48,7 @@ object GlassPrefMapper {
 
     fun default(toggle: GlassToggle): Boolean = when (toggle) {
         GlassToggle.ENABLED -> PrefKeys.DEFAULT_ENABLED
+        GlassToggle.LOCKSCREEN_CLOCK_COLOR -> PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_COLOR
         GlassToggle.LOCKSCREEN_NOTIFICATIONS,
         GlassToggle.LOCKSCREEN_SHORTCUTS,
         GlassToggle.LOCKSCREEN_NOW_PLAYING,

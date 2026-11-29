@@ -53,6 +53,12 @@ fun GlassPageScreen(page: GlassPage, viewModel: SettingsViewModel, onBack: () ->
     fun levelValue(level: GlassLevel): Float = levelDrafts[level] ?: settings.level(level)
 
     var choice by remember { mutableStateOf<PerformanceChoice?>(null) }
+    var clockStyleOpen by remember { mutableStateOf(false) }
+    val clockStyleColour = settings.isOn(GlassToggle.LOCKSCREEN_CLOCK_COLOR)
+    val clockStyleOptions = listOf(
+        ChoiceOption(stringResource(R.string.clock_style_liquid), stringResource(R.string.clock_style_liquid_summary)),
+        ChoiceOption(stringResource(R.string.clock_style_colour), stringResource(R.string.clock_style_colour_summary))
+    )
     val modeOptions = PerformanceMode.entries.map { ChoiceOption(stringResource(modeTitle(it)), stringResource(modeSummary(it))) }
     val saverOptions = BatterySaverAction.entries.map { ChoiceOption(stringResource(saverTitle(it)), stringResource(saverSummary(it))) }
     val thermalOptions = ThermalAction.entries.map { ChoiceOption(stringResource(thermalTitle(it)), stringResource(thermalSummary(it))) }
@@ -104,6 +110,14 @@ fun GlassPageScreen(page: GlassPage, viewModel: SettingsViewModel, onBack: () ->
         },
         overlay = {
             ChoiceDialog(
+                visible = clockStyleOpen,
+                title = stringResource(R.string.clock_style_title),
+                options = clockStyleOptions,
+                selected = if (clockStyleColour) 1 else 0,
+                onSelect = { viewModel.onToggle(GlassToggle.LOCKSCREEN_CLOCK_COLOR, it == 1) },
+                onDismiss = { clockStyleOpen = false }
+            )
+            ChoiceDialog(
                 visible = choice == PerformanceChoice.MODE,
                 title = stringResource(R.string.performance_frame_rate),
                 options = modeOptions,
@@ -154,6 +168,16 @@ fun GlassPageScreen(page: GlassPage, viewModel: SettingsViewModel, onBack: () ->
                         stringResource(page.summary),
                         settings.isOn(toggle)
                     ) { viewModel.onToggle(toggle, it) }
+                }
+            }
+        }
+        if (page == GlassPage.LOCKSCREEN_CLOCK) {
+            item(key = "clock_style") {
+                GlassContainer(CardShape, dimmed.animateItem(), enabled = active) {
+                    ChoiceRow(
+                        stringResource(R.string.clock_style_title),
+                        stringResource(if (clockStyleColour) R.string.clock_style_colour else R.string.clock_style_liquid)
+                    ) { clockStyleOpen = true }
                 }
             }
         }

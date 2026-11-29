@@ -16,7 +16,8 @@ internal data class PreviewPiece(
     val color: Color? = null,
     val anchor: Int = ANCHOR_NONE,
     val visible: Boolean = true,
-    @param:DrawableRes val icon: Int? = null
+    @param:DrawableRes val icon: Int? = null,
+    val iconAtStart: Boolean = false
 )
 
 internal const val NO_TINT = -1

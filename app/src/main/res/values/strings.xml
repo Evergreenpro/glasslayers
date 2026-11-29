@@ -142,6 +142,11 @@
     <string name="mod_lockscreen_clock_summary">Glass lockscreen clock</string>
     <string name="page_lockscreen_clock_title">Lockscreen clock</string>
     <string name="level_lockscreen_clock_tint">Clock tint</string>
+    <string name="clock_style_title">Clock style</string>
+    <string name="clock_style_liquid">Liquid glass</string>
+    <string name="clock_style_liquid_summary">Refracting glass digits. The tint slider sets how much of the clock colour shows.</string>
+    <string name="clock_style_colour">Colour glass</string>
+    <string name="clock_style_colour_summary">Translucent digits in your Wallpaper &amp; style colour. The tint slider sets the opacity.</string>
     <string name="mod_fingerprint">Fingerprint</string>
     <string name="mod_fingerprint_summary">Glass behind the fingerprint icon</string>
     <string name="page_fingerprint_title">Fingerprint icon</string>

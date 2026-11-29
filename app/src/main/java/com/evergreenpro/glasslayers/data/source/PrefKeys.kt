@@ -41,6 +41,7 @@ object PrefKeys {
     const val LOCKSCREEN_NOW_PLAYING = "lockscreen_now_playing"
     const val LOCKSCREEN_NOW_PLAYING_TINT = "lockscreen_now_playing_tint"
     const val LOCKSCREEN_CLOCK = "lockscreen_clock"
+    const val LOCKSCREEN_CLOCK_COLOR = "lockscreen_clock_color"
     const val LOCKSCREEN_CLOCK_TINT = "lockscreen_clock_tint"
     const val MODES = "modes"
     const val MODES_TINT = "modes_tint"
@@ -166,6 +167,7 @@ object PrefKeys {
     const val DEFAULT_LOCKSCREEN_SHORTCUT_TINT = 30f
     const val DEFAULT_LOCKSCREEN_NOW_PLAYING_TINT = 50f
     const val DEFAULT_LOCKSCREEN_CLOCK_TINT = 60f
+    const val DEFAULT_LOCKSCREEN_CLOCK_COLOR = false
     const val DEFAULT_MODES_TINT = 40f
     const val DEFAULT_FINGERPRINT_TINT = 30f
     const val DEFAULT_BOUNCER_TINT = 30f

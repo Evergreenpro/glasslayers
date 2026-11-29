@@ -150,7 +150,13 @@ private fun GlassPiece(
             )
     ) {
         piece.icon?.let { icon ->
-            AppIcon(icon, Modifier.align(Alignment.Center), tint = OnInk, size = (minOf(piece.width, piece.height) * scale * ICON_FRACTION).dp)
+            val iconSize = (minOf(piece.width, piece.height) * scale * ICON_FRACTION).dp
+            val iconModifier = if (piece.iconAtStart) {
+                Modifier.align(Alignment.CenterStart).padding(start = (piece.height * scale * ICON_START_INSET).dp)
+            } else {
+                Modifier.align(Alignment.Center)
+            }
+            AppIcon(icon, iconModifier, tint = OnInk, size = iconSize)
         }
     }
 }
@@ -215,6 +221,7 @@ private const val EDGE_GAP = 16f
 private val InnerShape = RoundedCornerShape(22.dp)
 private const val PILL_PERCENT = 50
 private const val ICON_FRACTION = 0.62f
+private const val ICON_START_INSET = 0.38f
 private const val LENS_HEIGHT = 14f
 private const val LENS_LIMIT = 0.25f
 private const val SHADOW_RADIUS = 16f

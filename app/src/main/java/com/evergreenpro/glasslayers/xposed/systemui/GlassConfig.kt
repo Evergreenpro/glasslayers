@@ -73,6 +73,8 @@ object GlassConfig {
         private set
     var lockscreenClockTint = PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_TINT / 100f
         private set
+    var lockscreenClockColor = PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_COLOR
+        private set
     var modes = PrefKeys.DEFAULT_MODULE
         private set
     var modesTint = PrefKeys.DEFAULT_MODES_TINT / 100f
@@ -238,8 +240,13 @@ object GlassConfig {
         get() = isActive && modes
 
 
+    // Liquid glass style (upstream's clock). Off while the colour style is chosen.
     val lockscreenClockActive: Boolean
-        get() = isActive && lockscreenClock && !DozeTracker.isDozing
+        get() = isActive && lockscreenClock && !lockscreenClockColor && !DozeTracker.isDozing
+
+    // Colour glass style. It cross-fades itself with the doze amount, so it is not gated on doze here.
+    val lockscreenClockColorActive: Boolean
+        get() = isActive && lockscreenClock && lockscreenClockColor
 
     val fingerprintActive: Boolean
         get() = isActive && fingerprint
@@ -357,6 +364,7 @@ object GlassConfig {
             percent(PrefKeys.LOCKSCREEN_NOW_PLAYING_TINT, PrefKeys.DEFAULT_LOCKSCREEN_NOW_PLAYING_TINT)
         lockscreenClock = ModulePrefs.boolean(PrefKeys.LOCKSCREEN_CLOCK, PrefKeys.DEFAULT_LOCKSCREEN)
         lockscreenClockTint = percent(PrefKeys.LOCKSCREEN_CLOCK_TINT, PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_TINT)
+        lockscreenClockColor = ModulePrefs.boolean(PrefKeys.LOCKSCREEN_CLOCK_COLOR, PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_COLOR)
         modes = ModulePrefs.boolean(PrefKeys.MODES, PrefKeys.DEFAULT_MODULE)
         modesTint = percent(PrefKeys.MODES_TINT, PrefKeys.DEFAULT_MODES_TINT)
         bouncer = ModulePrefs.boolean(PrefKeys.BOUNCER, PrefKeys.DEFAULT_LOCKSCREEN)

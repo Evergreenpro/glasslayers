@@ -16,7 +16,9 @@ internal object PreviewLayouts {
         GlassPage.NOTIFICATIONS -> notifications()
         GlassPage.HEADS_UP -> listOf(piece(8, 14, 284, 72, round(24), tint = 0))
         GlassPage.LOCKSCREEN_NOTIFICATIONS -> stack(16, 38, 268, 58)
-        GlassPage.LOCKSCREEN_NOW_PLAYING -> listOf(piece(16, 40, 268, 92, round(32), tint = 0))
+        GlassPage.LOCKSCREEN_NOW_PLAYING -> listOf(
+            piece(26, 58, 248, 56, pill(), tint = 0, icon = R.drawable.ic_preview_now_playing, iconAtStart = true)
+        )
         GlassPage.LOCKSCREEN_CLOCK -> listOf(
             piece(52, 36, 92, 112, round(30), tint = 0),
             piece(156, 36, 92, 112, round(30), tint = 0)
@@ -168,8 +170,9 @@ internal object PreviewLayouts {
         accent: Boolean = false,
         color: Color? = null,
         anchor: Int = ANCHOR_NONE,
-        icon: Int? = null
-    ): PreviewPiece = PreviewPiece(x.toFloat(), y.toFloat(), width.toFloat(), height.toFloat(), radii, tint, base, fill, accent, color, anchor, icon = icon)
+        icon: Int? = null,
+        iconAtStart: Boolean = false
+    ): PreviewPiece = PreviewPiece(x.toFloat(), y.toFloat(), width.toFloat(), height.toFloat(), radii, tint, base, fill, accent, color, anchor, icon = icon, iconAtStart = iconAtStart)
 
     private fun pill(): List<Float> = listOf(PILL, PILL, PILL, PILL)
 
