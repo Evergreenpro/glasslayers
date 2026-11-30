@@ -51,7 +51,8 @@ object LockscreenClockColor {
     }
 
     fun install(): Int {
-        val clockClass = HookEnv.findClass(CLOCK_VIEW)
+        // Wallpaper & style bundles the same clock for its preview; every other app has no clock, so hook nothing.
+        val clockClass = HookEnv.findClass(CLOCK_VIEW) ?: return 0
         var hooks = 0
 
         hooks += clockClass.hookAll(UPDATE_COLOR) { chain ->
