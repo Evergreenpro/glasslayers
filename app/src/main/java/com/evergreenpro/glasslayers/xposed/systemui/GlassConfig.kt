@@ -73,11 +73,13 @@ object GlassConfig {
         private set
     var lockscreenClockTint = PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_TINT / 100f
         private set
-    var lockscreenClockColor = PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_COLOR
-        private set
     var modes = PrefKeys.DEFAULT_MODULE
         private set
     var modesTint = PrefKeys.DEFAULT_MODES_TINT / 100f
+        private set
+    var biometricPrompt = PrefKeys.DEFAULT_MODULE
+        private set
+    var biometricPromptTint = PrefKeys.DEFAULT_BIOMETRIC_PROMPT_TINT / 100f
         private set
     var bouncer = PrefKeys.DEFAULT_LOCKSCREEN
         private set
@@ -239,14 +241,18 @@ object GlassConfig {
     val modesActive: Boolean
         get() = isActive && modes
 
+    val biometricPromptActive: Boolean
+        get() = isActive && biometricPrompt
 
-    // Liquid glass style (upstream's clock). Off while the colour style is chosen.
+
+    // Upstream's liquid clock. Not installed on this fork (its hook targets are missing on current builds), kept so
+    // merging upstream stays clean.
     val lockscreenClockActive: Boolean
-        get() = isActive && lockscreenClock && !lockscreenClockColor && !DozeTracker.isDozing
+        get() = isActive && lockscreenClock && !DozeTracker.isDozing
 
-    // Colour glass style. It cross-fades itself with the doze amount, so it is not gated on doze here.
+    // The frosted glass clock, applied to every preconfigured clock style. It removes itself while dozing.
     val lockscreenClockColorActive: Boolean
-        get() = isActive && lockscreenClock && lockscreenClockColor
+        get() = isActive && lockscreenClock
 
     val fingerprintActive: Boolean
         get() = isActive && fingerprint
@@ -364,9 +370,10 @@ object GlassConfig {
             percent(PrefKeys.LOCKSCREEN_NOW_PLAYING_TINT, PrefKeys.DEFAULT_LOCKSCREEN_NOW_PLAYING_TINT)
         lockscreenClock = ModulePrefs.boolean(PrefKeys.LOCKSCREEN_CLOCK, PrefKeys.DEFAULT_LOCKSCREEN)
         lockscreenClockTint = percent(PrefKeys.LOCKSCREEN_CLOCK_TINT, PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_TINT)
-        lockscreenClockColor = ModulePrefs.boolean(PrefKeys.LOCKSCREEN_CLOCK_COLOR, PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_COLOR)
         modes = ModulePrefs.boolean(PrefKeys.MODES, PrefKeys.DEFAULT_MODULE)
         modesTint = percent(PrefKeys.MODES_TINT, PrefKeys.DEFAULT_MODES_TINT)
+        biometricPrompt = ModulePrefs.boolean(PrefKeys.BIOMETRIC_PROMPT, PrefKeys.DEFAULT_MODULE)
+        biometricPromptTint = percent(PrefKeys.BIOMETRIC_PROMPT_TINT, PrefKeys.DEFAULT_BIOMETRIC_PROMPT_TINT)
         bouncer = ModulePrefs.boolean(PrefKeys.BOUNCER, PrefKeys.DEFAULT_LOCKSCREEN)
         bouncerTint = percent(PrefKeys.BOUNCER_TINT, PrefKeys.DEFAULT_BOUNCER_TINT)
         fingerprint = ModulePrefs.boolean(PrefKeys.FINGERPRINT, PrefKeys.DEFAULT_LOCKSCREEN)

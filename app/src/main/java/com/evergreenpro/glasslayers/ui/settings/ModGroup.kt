@@ -24,7 +24,7 @@ enum class ModGroup(@param:StringRes val title: Int, @param:DrawableRes val icon
     DIALOGS(
         R.string.group_dialogs,
         R.drawable.ic_section_dialogs,
-        listOf(GlassPage.DIALOGS, GlassPage.POWER_MENU, GlassPage.TRANSITIONS)
+        listOf(GlassPage.DIALOGS, GlassPage.BIOMETRIC_PROMPT, GlassPage.POWER_MENU, GlassPage.TRANSITIONS)
     ),
     NAVIGATION(
         R.string.group_navigation,

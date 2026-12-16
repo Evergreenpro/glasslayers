@@ -19,6 +19,7 @@ internal fun modLabel(name: String): Int? = when (name) {
     "LockscreenClockGlass" -> R.string.page_lockscreen_clock_title
     "LockscreenClockColor" -> R.string.page_lockscreen_clock_title
     "ModesGlass" -> R.string.page_modes_title
+    "BiometricPromptGlass" -> R.string.page_biometric_prompt_title
     "FingerprintGlass" -> R.string.page_fingerprint_title
     "BouncerGlass" -> R.string.page_bouncer_title
     "VolumeGlass" -> R.string.page_volume_title

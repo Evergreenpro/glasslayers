@@ -21,8 +21,8 @@ object GlassPrefMapper {
         GlassToggle.LOCKSCREEN_SHORTCUTS -> PrefKeys.LOCKSCREEN_SHORTCUTS
         GlassToggle.LOCKSCREEN_NOW_PLAYING -> PrefKeys.LOCKSCREEN_NOW_PLAYING
         GlassToggle.LOCKSCREEN_CLOCK -> PrefKeys.LOCKSCREEN_CLOCK
-        GlassToggle.LOCKSCREEN_CLOCK_COLOR -> PrefKeys.LOCKSCREEN_CLOCK_COLOR
         GlassToggle.MODES -> PrefKeys.MODES
+        GlassToggle.BIOMETRIC_PROMPT -> PrefKeys.BIOMETRIC_PROMPT
         GlassToggle.FINGERPRINT -> PrefKeys.FINGERPRINT
         GlassToggle.BOUNCER -> PrefKeys.BOUNCER
         GlassToggle.VOLUME -> PrefKeys.VOLUME
@@ -48,7 +48,6 @@ object GlassPrefMapper {
 
     fun default(toggle: GlassToggle): Boolean = when (toggle) {
         GlassToggle.ENABLED -> PrefKeys.DEFAULT_ENABLED
-        GlassToggle.LOCKSCREEN_CLOCK_COLOR -> PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_COLOR
         GlassToggle.LOCKSCREEN_NOTIFICATIONS,
         GlassToggle.LOCKSCREEN_SHORTCUTS,
         GlassToggle.LOCKSCREEN_NOW_PLAYING,
@@ -76,6 +75,7 @@ object GlassPrefMapper {
         GlassLevel.LOCKSCREEN_NOW_PLAYING_TINT -> PrefKeys.LOCKSCREEN_NOW_PLAYING_TINT
         GlassLevel.LOCKSCREEN_CLOCK_TINT -> PrefKeys.LOCKSCREEN_CLOCK_TINT
         GlassLevel.MODES_TINT -> PrefKeys.MODES_TINT
+        GlassLevel.BIOMETRIC_PROMPT_TINT -> PrefKeys.BIOMETRIC_PROMPT_TINT
         GlassLevel.FINGERPRINT_TINT -> PrefKeys.FINGERPRINT_TINT
         GlassLevel.BOUNCER_TINT -> PrefKeys.BOUNCER_TINT
         GlassLevel.BOUNCER_ACCENT_TINT -> PrefKeys.BOUNCER_ACCENT_TINT
@@ -132,6 +132,7 @@ object GlassPrefMapper {
         GlassLevel.LOCKSCREEN_NOW_PLAYING_TINT -> PrefKeys.DEFAULT_LOCKSCREEN_NOW_PLAYING_TINT
         GlassLevel.LOCKSCREEN_CLOCK_TINT -> PrefKeys.DEFAULT_LOCKSCREEN_CLOCK_TINT
         GlassLevel.MODES_TINT -> PrefKeys.DEFAULT_MODES_TINT
+        GlassLevel.BIOMETRIC_PROMPT_TINT -> PrefKeys.DEFAULT_BIOMETRIC_PROMPT_TINT
         GlassLevel.FINGERPRINT_TINT -> PrefKeys.DEFAULT_FINGERPRINT_TINT
         GlassLevel.BOUNCER_TINT -> PrefKeys.DEFAULT_BOUNCER_TINT
         GlassLevel.BOUNCER_ACCENT_TINT -> PrefKeys.DEFAULT_BOUNCER_ACCENT_TINT
@@ -195,6 +196,7 @@ object GlassPrefMapper {
         GlassSurface.LOCKSCREEN_NOW_PLAYING -> PrefKeys.LOCKSCREEN_NOW_PLAYING
         GlassSurface.LOCKSCREEN_CLOCK -> PrefKeys.LOCKSCREEN_CLOCK
         GlassSurface.MODES -> PrefKeys.MODES
+        GlassSurface.BIOMETRIC_PROMPT -> PrefKeys.BIOMETRIC_PROMPT
         GlassSurface.FINGERPRINT -> PrefKeys.FINGERPRINT
         GlassSurface.BOUNCER -> PrefKeys.BOUNCER
         GlassSurface.VOLUME -> PrefKeys.VOLUME

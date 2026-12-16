@@ -23,6 +23,9 @@ internal object PreviewLayouts {
             piece(52, 36, 92, 112, round(30), tint = 0),
             piece(156, 36, 92, 112, round(30), tint = 0)
         )
+        GlassPage.BIOMETRIC_PROMPT -> listOf(
+            piece(50, 14, 200, 128, round(30), tint = 0, icon = R.drawable.ic_preview_fingerprint)
+        )
         GlassPage.MODES -> listOf(
             piece(12, 20, 134, 56, round(24), tint = 0),
             piece(154, 20, 134, 56, round(24), tint = 0),

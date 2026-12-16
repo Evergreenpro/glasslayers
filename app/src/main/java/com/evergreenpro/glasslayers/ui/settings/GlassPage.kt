@@ -120,7 +120,7 @@ enum class GlassPage(
         GlassSurface.LOCKSCREEN_CLOCK,
         true,
         listOf(GlassLevel.LOCKSCREEN_CLOCK_TINT),
-        listOf(StyleParam.BLUR_RADIUS, StyleParam.REFRACTION, StyleParam.REFLECTION, StyleParam.RIM)
+        listOf(StyleParam.RIM, StyleParam.SHADOW)
     ),
     MODES(
         R.string.mod_modes,
@@ -279,6 +279,15 @@ enum class GlassPage(
         true,
         listOf(GlassLevel.SETTINGS_CARD_TINT, GlassLevel.SETTINGS_ACCENT_TINT, GlassLevel.SETTINGS_ICON_TINT),
         listOf(StyleParam.REFLECTION, StyleParam.RIM, StyleParam.SHADOW)
+    ),
+    BIOMETRIC_PROMPT(
+        R.string.mod_biometric_prompt,
+        R.string.page_biometric_prompt_title,
+        R.string.mod_biometric_prompt_summary,
+        GlassToggle.BIOMETRIC_PROMPT,
+        GlassSurface.BIOMETRIC_PROMPT,
+        true,
+        listOf(GlassLevel.BIOMETRIC_PROMPT_TINT)
     ),
     INSTALLER_DIALOGS(
         R.string.mod_installer_dialogs,

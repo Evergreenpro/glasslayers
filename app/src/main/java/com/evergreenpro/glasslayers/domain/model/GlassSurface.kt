@@ -12,6 +12,7 @@ enum class GlassSurface {
     LOCKSCREEN_NOW_PLAYING,
     LOCKSCREEN_CLOCK,
     MODES,
+    BIOMETRIC_PROMPT,
     FINGERPRINT,
     BOUNCER,
     VOLUME,

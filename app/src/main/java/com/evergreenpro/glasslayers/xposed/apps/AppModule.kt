@@ -40,7 +40,6 @@ object AppModule {
 
     // Wallpaper & style only shows the clock preview, so it gets the colour-style clock and nothing else.
     private val wallpaperInstallers: List<Pair<String, () -> Int>> = listOf(
-        "ViewGlassUnderlay" to ViewGlassUnderlay::install,
         "LockscreenClockColor" to LockscreenClockColor::install
     )
 

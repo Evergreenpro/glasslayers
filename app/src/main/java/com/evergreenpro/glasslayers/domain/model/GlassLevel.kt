@@ -18,6 +18,7 @@ enum class GlassLevel(val min: Float = 0f, val max: Float = 100f, val unit: Leve
     LOCKSCREEN_NOW_PLAYING_TINT,
     LOCKSCREEN_CLOCK_TINT,
     MODES_TINT,
+    BIOMETRIC_PROMPT_TINT,
     FINGERPRINT_TINT,
     BOUNCER_TINT,
     BOUNCER_ACCENT_TINT,
